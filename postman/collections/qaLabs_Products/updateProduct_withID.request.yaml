@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{products_baseURI}}/{{product_id}}"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \ \"name\": \"Nova Smartwatch M\",\r
+
+    \ \"sku\": \"SKU-01038\",\r
+
+    \ \"category\": \"Displays\",\r
+
+    \ \"price\": 451.92,\r
+
+    \ \"currency\": \"USD\",\r
+
+    \ \"stock\": 107,\r
+
+    \ \"rating\": 3.4,\r
+
+    \ \"status\": \"active\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      //Check status code 200
+      pm.test("Check status code 200", ()=>{
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

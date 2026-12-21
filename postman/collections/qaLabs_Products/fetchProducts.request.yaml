@@ -1,0 +1,29 @@
+$kind: http-request
+description: ""
+url: "{{products_baseURI}}?page={{page_number}}&limit={{limit_perPage}}"
+method: GET
+queryParams:
+  page: "{{page_number}}"
+  limit: "{{limit_perPage}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      //Check status code test
+      pm.test("Status code 200 OK", ()=>{
+          pm.response.to.have.status(200);
+      });
+
+      //check response time
+
+
+      //check page number
+
+      //check number of records expected
+
+      //check if next/prev page exists
+
+      //fetch items other than status active
+
+      //fetch total pages and total items counts
+    language: text/javascript
+order: 1000

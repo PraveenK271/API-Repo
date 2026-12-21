@@ -1,2 +1,14 @@
 name: Globals
-values: []
+values:
+  - key: products_baseURI
+    value: ''
+    enabled: true
+  - key: page_number
+    value: ''
+    enabled: true
+  - key: limit_perPage
+    value: ''
+    enabled: true
+  - key: product_id
+    value: ''
+    enabled: true
