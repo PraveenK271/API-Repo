@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         // Must match the name configured in Manage Jenkins -> Tools
-        nodejs 'NodeJS_20'
+        nodejs 'NodeJS_20'  
     }
 
     environment {
@@ -23,7 +23,8 @@ pipeline {
             steps {
                 // Execute Newman using Windows batch (bat)
                 bat '''
-                    newman run qaLabs_Productsgit  ^
+                    npm install newman newman-reporter-htmlextra
+                    npx newman run qaLabs_Productsgit  ^
                     -e TST.environment.yaml ^
                     --env-var "authToken=%API_TOKEN%" ^
                     -r cli,junit,htmlextra ^
