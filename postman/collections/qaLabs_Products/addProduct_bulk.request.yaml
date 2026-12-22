@@ -3,9 +3,9 @@ url: "{{products_baseURI}}/bulk"
 method: POST
 body:
   type: json
-  content: "{\r
+  content: "\r
 
-    \ \"name\": \"Nova Smartwatch M\",\r
+    \ [{\"name\": \"Nova Smartwatch M\",\r
 
     \ \"sku\": \"SKU-01038\",\r
 
@@ -21,7 +21,29 @@ body:
 
     \ \"status\": \"active\"\r
 
-    }"
+    \ },\r
+
+    \ {\r
+
+    \ \"name\": \"Nova Smartwatch M\",\r
+
+    \ \"sku\": \"SKU-01039\",\r
+
+    \ \"category\": \"Displays\",\r
+
+    \ \"price\": 451.92,\r
+
+    \ \"currency\": \"USD\",\r
+
+    \ \"stock\": 107,\r
+
+    \ \"rating\": 3.4,\r
+
+    \ \"status\": \"active\"\r
+
+    \ }\r
+
+    ]"
 scripts:
   - type: afterResponse
     code: |-
