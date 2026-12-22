@@ -14,13 +14,31 @@ scripts:
       });
 
       //check response time
-
+      pm.test("Validate response time",function(){
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      })
 
       //check page number
-
+      pm.test("Check pagenumber", function(){
+          const page_number = Number(pm.variables.get("page_number"));
+          pm.expect(pm.response.json().pagination.page).to.equal(page_number);
+      })
       //check number of records expected
+      pm.test("Check number of records", ()=>{
+          const limit_perPage = Number(pm.variables.get("limit_perPage"));
+          pm.expect(pm.response.json().pagination.pageSize).to.equal(limit_perPage);
+      });
 
       //check if next/prev page exists
+      const responseBody =  pm.response.json();
+      const hasNextPage = responseBody.pagination.hasNext;
+      const page_number =  Number(pm.environment.get("page_number"));
+      pm.test("Check if next page exists", ()=>{
+          pm.environment.set("hasNextpage",hasNextPage);
+          if(hasNextPage === true){
+              pm.environment.set("page_number",(page_number+1))
+          }
+      });
 
       //fetch items other than status active
 
