@@ -3,12 +3,12 @@ pipeline {
 
     tools {
         // Must match the name configured in Manage Jenkins -> Tools
-        nodejs 'NodeJS_Windows'
+        nodejs 'NodeJS_20'
     }
 
     environment {
         // Pull secret token from Jenkins Credentials
-        API_TOKEN = credentials('my-postman-api-token')
+        API_TOKEN = credentials('GitPK')
     }
 
     stages {
@@ -23,8 +23,8 @@ pipeline {
             steps {
                 // Execute Newman using Windows batch (bat)
                 bat '''
-                    newman run collection.json ^
-                    -e environment.json ^
+                    newman run qaLabs_Productsgit  ^
+                    -e TST.environment.yaml ^
                     --env-var "authToken=%API_TOKEN%" ^
                     -r cli,junit,htmlextra ^
                     --reporter-junit-export results\\junit-report.xml ^
